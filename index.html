@@ -124,7 +124,7 @@ ul{padding-left:24px}li{margin-bottom:10px}li::marker{color:var(--green)}
   max-width:100%;
   padding:5px;
   border:2px solid #efdc94;
-  border-radius:12px;
+  border-radius:16px;
   background:var(--cream);
 }
 .profile-img{
@@ -133,7 +133,7 @@ ul{padding-left:24px}li{margin-bottom:10px}li::marker{color:var(--green)}
   height:auto;
   padding:0;
   border:0;
-  border-radius:0;
+  border-radius:9px;
   object-fit:contain;
 }
 .name-header{
@@ -171,8 +171,16 @@ ul{padding-left:24px}li{margin-bottom:10px}li::marker{color:var(--green)}
 .media-container iframe{display:block;width:100%;max-width:100%;aspect-ratio:16/9;height:auto;margin:0 auto;border:0;border-radius:5px}
 .big-box{padding:32px 38px;margin:40px 0 54px;background:var(--white);border:1px solid var(--border-color);border-top:5px solid var(--green);border-radius:5px 5px 12px 12px;box-shadow:var(--shadow-light)}
 .big-box h2{margin-top:0}.big-box ul{margin:0;padding-left:21px}.big-box li{padding-left:6px}
-.content>h2{display:flex;align-items:center;gap:15px}.content>h2::before{content:"";width:9px;height:25px;flex-shrink:0;background:var(--yellow);border-radius:3px}
-.content>.career-heading::before{background:#efdc94;border-radius:999px}
+.content>h2{display:flex;align-items:center;gap:15px}
+/* Paint the pale gold marker as an image so mobile dark themes preserve its hue. */
+.content>h2::before{
+  content:"";
+  width:9px;
+  height:25px;
+  flex-shrink:0;
+  color-scheme:only light;
+  background:transparent url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAABLBAMAAABzdOGRAAAAMFBMVEXv3JTv3JTv3JTv3JTv3JTv3JTv3JTv3JTv3JTv3JTv3JTv3JTv3JTv3JTv3JTv3JSzM7o+AAAAEHRSTlMAESIzRFVmd4iZqrvM3e7/dpUBFQAAAJ1JREFUeNrt1CEOwmAQhNGvCwRwFYQEQcKRGgySqyDr4ChVOO7SkCCqCq4VzSBo+ZfCCUjHvexm3Q4Ay4uac0ybVSlJRetJKUnS7cWj2hwAZp1UgbHrTjBNwMr3VFeYB6nGFoSMY9s6WjJKN86RebGJ5PkwPjJw4D8z98r7zDwz1u7pmrj/g/U97BbAPkyT7++uTt1u+qsZer3hW+UJfuiIymuls38AAAAASUVORK5CYII=") center / 100% 100% no-repeat;
+}
 .content>.career-heading+ul>li::marker{color:#efdc94}
 .content>ul:not(.external-links){margin:0 0 24px;padding-left:24px;text-align:left}.content>ul:not(.external-links)>li{padding:5px 0 5px 7px}
 .external-links{display:flex;gap:12px;flex-wrap:wrap;list-style:none;padding:0!important;margin:0}
