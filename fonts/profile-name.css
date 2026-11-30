@@ -28,15 +28,13 @@
 
 .name-fonts-ready .name-mix {
   position: relative;
-  display: inline-grid;
-  grid-template-columns: 1em;
+  display: inline;
   line-height: 1;
   vertical-align: baseline;
 }
 
 .name-fonts-ready .name-mix-base {
-  display: block;
-  width: 1em;
+  display: inline;
   color: transparent;
 }
 
