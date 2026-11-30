@@ -118,22 +118,27 @@ ul{padding-left:24px}li{margin-bottom:10px}li::marker{color:var(--green)}
   border-radius:50%;
   box-shadow:0 0 0 30px rgba(244,212,81,.065),0 0 0 62px rgba(244,212,81,.04);
 }
+.profile-frame{
+  display:block;
+  width:var(--portrait-size);
+  max-width:100%;
+  padding:5px;
+  border:2px solid #efdc94;
+  border-radius:12px;
+  background:var(--cream);
+}
 .profile-img{
   display:block;
   width:100%;
-  max-width:var(--portrait-size);
   height:auto;
-  aspect-ratio:1;
-  object-fit:cover;
-  object-position:50% 12%;
-  border:6px solid var(--cream);
-  border-radius:50%;
-  background:var(--cream);
-  box-shadow:0 0 0 3px var(--green),0 0 0 5px var(--yellow);
+  padding:0;
+  border:0;
+  border-radius:0;
+  object-fit:contain;
 }
 .name-header{
   color:var(--white);
-  font-size:clamp(2.9rem,6vw,4.8rem);
+  font-size:clamp(1.75rem,3.2vw,2.375rem);
   font-weight:800;
   letter-spacing:-.055em;
   line-height:1.12;
@@ -167,6 +172,8 @@ ul{padding-left:24px}li{margin-bottom:10px}li::marker{color:var(--green)}
 .big-box{padding:32px 38px;margin:40px 0 54px;background:var(--white);border:1px solid var(--border-color);border-top:5px solid var(--green);border-radius:5px 5px 12px 12px;box-shadow:var(--shadow-light)}
 .big-box h2{margin-top:0}.big-box ul{margin:0;padding-left:21px}.big-box li{padding-left:6px}
 .content>h2{display:flex;align-items:center;gap:15px}.content>h2::before{content:"";width:9px;height:25px;flex-shrink:0;background:var(--yellow);border-radius:3px}
+.content>.career-heading::before{background:#efdc94;border-radius:999px}
+.content>.career-heading+ul>li::marker{color:#efdc94}
 .content>ul:not(.external-links){margin:0 0 24px;padding-left:24px;text-align:left}.content>ul:not(.external-links)>li{padding:5px 0 5px 7px}
 .external-links{display:flex;gap:12px;flex-wrap:wrap;list-style:none;padding:0!important;margin:0}
 .external-links li{margin:0;padding:0!important}.external-links a{display:flex;min-height:48px;align-items:center;padding:10px 20px;background:var(--white);border:1px solid var(--border-color);border-radius:6px;text-decoration:none;font-size:1rem;font-weight:650}
@@ -216,13 +223,13 @@ ul{padding-left:24px}li{margin-bottom:10px}li::marker{color:var(--green)}
  .tooltip .tooltiptext{position:fixed;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:calc(100vw - 32px);max-width:420px;max-height:80vh;overflow-y:auto;z-index:1000}.tooltip .tooltiptext::after{display:none}
 }
 @media(max-width:600px){
- body{padding:24px 16px 42px}.infobox{margin-bottom:30px}.infobox tbody{display:block;padding:0 18px 12px}.infobox tr{grid-template-columns:60px minmax(0,1fr);gap:10px;padding-block:15px;margin:0!important}.infobox tr:first-child{margin:0 -18px 8px!important}.infobox{--portrait-size:clamp(176px,52vw,215px)}.infobox tr:first-child td{display:flex;flex-direction:column;gap:24px;padding:32px 20px 28px!important}.profile-img{border-width:4px}.name-header{font-size:2.75rem;text-align:center}.name-header::after{margin:16px auto 0;width:36px}.infobox tr:first-child td::after{width:200px;top:-96px;right:-120px}.infobox ul{padding-left:16px}.infobox li{margin-bottom:9px}
+ body{padding:24px 16px 42px}.infobox{margin-bottom:30px}.infobox tbody{display:block;padding:0 18px 12px}.infobox tr{grid-template-columns:60px minmax(0,1fr);gap:10px;padding-block:15px;margin:0!important}.infobox tr:first-child{margin:0 -18px 8px!important}.infobox{--portrait-size:clamp(176px,52vw,215px)}.infobox tr:first-child td{display:flex;flex-direction:column;gap:24px;padding:32px 20px 28px!important}.name-header{font-size:1.75rem;text-align:center}.name-header::after{margin:16px auto 0;width:36px}.infobox tr:first-child td::after{width:200px;top:-96px;right:-120px}.infobox ul{padding-left:16px}.infobox li{margin-bottom:9px}
  .content>p:first-child{padding:22px;margin-bottom:28px!important}.media-container{margin:28px 0 38px;padding:6px}.big-box{padding:24px 22px;margin:32px 0 38px}h2{font-size:1.75rem;margin:44px 0 20px;padding-bottom:14px}h3{font-size:1.375rem}.content>h2{gap:12px}.content>h2::before{height:21px;width:7px}.content>ul:not(.external-links){padding-left:19px}
  .evidence-library{padding:22px 16px;margin:38px 0}.evidence-index{gap:8px}.evidence-index a{padding:8px 13px}.evidence-track{gap:14px;padding-inline:3px}.evidence-card,.award-card{flex-basis:min(calc(100% - 4px),320px);scroll-margin-inline:0}.evidence-media,.award-media{height:clamp(274px,54vh,340px);padding:12px}.evidence-card-body,.award-card figcaption{padding:16px}.evidence-group-header{align-items:center;gap:8px}.evidence-count{padding:3px 7px}.award-gallery{margin:30px 0 40px}.pdf-sheet{width:100%;min-height:250px;padding:16px 12px}.evidence-actions{gap:6px 12px}
  .footnotes{padding:18px}.external-links{gap:10px}.external-links li{flex:1 1 135px}.external-links a{justify-content:center;padding:10px 12px}.categories{margin-top:32px;padding-block:20px}.content>div[style]{margin:36px 0 24px!important;padding:22px 16px!important}.content>div[style] a{padding:7px 10px!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-@media print{body{max-width:none;padding:0;background:white;font-size:15pt}.infobox,.big-box,.evidence-library{box-shadow:none}.infobox tr:first-child td{background:white}.name-header,.name-hanja{color:#153d56}.infobox{--portrait-size:120px}.infobox tr:first-child td::after{display:none}.profile-img{box-shadow:none;border:1px solid var(--green)}.evidence-track{display:flex;flex-wrap:wrap;overflow:visible}.evidence-card,.award-card{break-inside:avoid}.tooltip .tooltiptext{display:none}.media-container{display:none}a{color:inherit}}
+@media print{body{max-width:none;padding:0;background:white;font-size:15pt}.infobox,.big-box,.evidence-library{box-shadow:none}.infobox tr:first-child td{background:white}.name-header,.name-hanja{color:#153d56}.infobox{--portrait-size:120px}.infobox tr:first-child td::after{display:none}.profile-frame{background:white}.evidence-track{display:flex;flex-wrap:wrap;overflow:visible}.evidence-card,.award-card{break-inside:avoid}.tooltip .tooltiptext{display:none}.media-container{display:none}a{color:inherit}}
 
 
 /* Keep the full school name together on narrow screens. */
@@ -238,7 +245,9 @@ ul{padding-left:24px}li{margin-bottom:10px}li::marker{color:var(--green)}
 
 <table class="infobox">
   <tr><td colspan="2" style="text-align:center;padding:16px">
-    <img class="profile-img" src="증명사진.jpg" alt="유종경 프로필">
+    <div class="profile-frame">
+      <img class="profile-img" src="증명사진.jpg" width="701" height="897" alt="유종경 프로필">
+    </div>
     <h1 class="name-header">유종경<span class="name-hanja">(劉鍾景)</span></h1>
   </td>
   </tr>
@@ -300,7 +309,7 @@ ul{padding-left:24px}li{margin-bottom:10px}li::marker{color:var(--green)}
     </ul>
   </div>
 
-  <h2>기타 경력</h2>
+  <h2 class="career-heading">기타 경력</h2>
   <ul>
     <li>2009. 「에스케이브로드밴드」, 정보통신업 상담사</li>
     <li>2009. DVD방 야간 업무(인천 주안역 근처 영세 업체)</li>
