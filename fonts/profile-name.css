@@ -1,0 +1,66 @@
+/* Full original typefaces. Publisher credits and terms are in README.md. */
+@font-face {
+  font-family: "Profile MOE Li";
+  src: url("moe-li.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 400;
+  ascent-override: 80%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Profile Aoyagi Reisho";
+  src: url("aoyagi-reisho.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 400;
+  ascent-override: 80%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
+
+.name-header .name-calligraphy.name-fonts-ready {
+  font-family: "Profile MOE Li", serif;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+
+.name-fonts-ready .name-mix {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1em;
+  line-height: 1;
+  vertical-align: baseline;
+}
+
+.name-fonts-ready .name-mix-base {
+  display: block;
+  width: 1em;
+  color: transparent;
+}
+
+/* Keep the author's original compatibility character in the DOM for copying.
+   Both visual layers use its standard equivalent, which both fonts include. */
+.name-fonts-ready .name-mix::before,
+.name-fonts-ready .name-mix::after {
+  content: "劉";
+  content: "劉" / "";
+  display: block;
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.name-fonts-ready .name-mix::before {
+  clip-path: inset(0 42.6% 0 0);
+}
+
+.name-fonts-ready .name-mix::after {
+  font-family: "Profile Aoyagi Reisho", serif;
+  clip-path: inset(0 0 0 58.8%);
+  transform-origin: 0 0;
+  transform: translate(.117em, .128em) scale(.8);
+}
