@@ -43,7 +43,8 @@ export const region = () => { const name=read('city'); return regions.has(name) 
 const hour=3600000, pending=new Map(), memo=new Map();
 const valid = x => x && Number.isFinite(x.at) && Number.isFinite(x.temp) && Number.isFinite(x.wind)
   && Math.abs(x.temp)<95 && x.wind>=0 && x.wind<160 && Number.isFinite(x.from)
-  && typeof x.symbol==='string' && /^[a-z_]{1,48}$/.test(x.symbol);
+  && typeof x.symbol==='string' && /^[a-z_]{1,48}$/.test(x.symbol)
+  && /clearsky|fair|cloudy|fog|rain|sleet|snow/.test(x.symbol);
 const between=(v,a,b)=>Math.min(b,Math.max(a,v));
 export function parseSchedule(payload, now) {
   const rows=payload?.properties?.timeseries;
@@ -58,18 +59,33 @@ export function parseSchedule(payload, now) {
 export function current(schedule, now) {
   return Array.isArray(schedule) ? schedule.find(x=>valid(x) && x.at<=now && x.at>now-hour) || null : null;
 }
-export function atmosphere(row) {
+// Some symbols (including steady precipitation and overcast) have no day/night suffix.
+// Solar elevation at the chosen city centre, using NOAA's fractional-year equations.
+// https://gml.noaa.gov/grad/solcalc/solareqns.PDF
+export function afterSunset(city, now=Date.now()) {
+  if(!regions.has(city)||!Number.isFinite(now))return false;
+  const [,lat,lon]=regions.get(city),{PI,sin,cos}=Math,rad=PI/180;
+  const year=new Date(now).getUTCFullYear(),start=Date.UTC(year,0,1);
+  const g=2*PI*(now-start-43200000)/(Date.UTC(year+1,0,1)-start);
+  const correction=229.18*(.000075+.001868*cos(g)-.032077*sin(g)-.014615*cos(2*g)-.040849*sin(2*g));
+  const decl=.006918-.399912*cos(g)+.070257*sin(g)-.006758*cos(2*g)+.000907*sin(2*g)-.002697*cos(3*g)+.00148*sin(3*g);
+  const angle=(now%86400000/240000+correction/4+lon-180)*rad;
+  const altitudeSine=sin(lat*rad)*sin(decl)+cos(lat*rad)*cos(decl)*cos(angle);
+  return altitudeSine<sin(-.833*rad);
+}
+export function atmosphere(row,city,now=Date.now()) {
   if (!valid(row)) return {kind:'neutral',sun:false,night:false,flow:0,wind:0,temp:null,cloud:0,wet:false,mm:0};
   const {symbol,wind,temp,cloud,mm,from}=row;
   const kind=/sleet/.test(symbol)?'sleet':/snow/.test(symbol)?'snow':/rain/.test(symbol)?'rain':
     /fog/.test(symbol)?'fog':/cloudy/.test(symbol)?'cloud':'clear';
   return {kind,wet:['rain','sleet','snow'].includes(kind),sun:kind==='clear'||/partlycloudy/.test(symbol),
-    night:/_night$/.test(symbol),cloud:between(cloud||0,0,100),temp,wind,mm:mm||0,
+    night:/_night$/.test(symbol)||(!/_day$/.test(symbol)&&afterSunset(city,now)),
+    cloud:between(cloud||0,0,100),temp,wind,mm:mm||0,
     // Project the meteorological direction (coming from) onto the picture plane.
     flow:-Math.sin(from*Math.PI/180)};
 }
 export function describe(place,row) {
-  if (!row) return place+' · 예보 연결 대기 · 기본 그림';
+  if (!valid(row)) return place+' · 예보 연결 대기 · 기본 그림';
   const a=atmosphere(row), names={rain:'비',snow:'눈',sleet:'진눈깨비',fog:'안개',clear:'맑음',cloud:'구름'};
   const time=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'short',day:'numeric',hour:'numeric',hourCycle:'h23'}).format(row.at);
   return place+' · '+time+' 예보 · '+names[a.kind]+' · '+row.temp+'°C · '+row.wind+' m/s';

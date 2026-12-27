@@ -153,9 +153,12 @@ export function mount(root, source=forecast) {
     if(active()&&!paused)timer=setTimeout(refresh,Math.max(1000,nextCheck-Date.now()));
   }
   function apply(row) {
-    a=atmosphere(row);
+    a=atmosphere(row,city);
     const desc=describe(city,row);
     label(weather,desc);label(select,'날씨 지역 선택 · '+city);
+    // No visible captions on the comic. A pointer resting on the instruments
+    // can inspect the exact hourly values already announced by a screen reader.
+    weather.title=desc;
     weather.innerHTML=instruments(a);
     root.dataset.weather=a.kind;root.dataset.light=a.night?'night':'day';
     box.dataset.light=root.dataset.light;box.dataset.weather=a.kind;

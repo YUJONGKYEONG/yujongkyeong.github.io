@@ -18,6 +18,48 @@
       const el=[one('.yb-study'),one('.big-box'),one('.evidence-library'),one('.external-links')][pos];
       if(el)el.id=a.hash.slice(1);
     });
+    // The width of 14 Hangul glyphs varies across Korean system fonts. Keep
+    // the default reading size wherever it fits. Use the full row when a
+    // larger user font would otherwise require shrinking the name too far.
+    const school=one('.yb-study .school-name-nowrap');
+    if(school && school.parentElement.matches('.yb-degree')){
+      const cell=school.parentElement, row=cell.closest('li');
+      const name=school.textContent;
+      const breakAtWords=!school.children.length && name==='인하대학교사범대학부속중학교';
+      const fluid=window.CSS?.supports('container-type:inline-size') && CSS.supports('selector(:has(*))');
+      let allocated=-1;
+      const measureSchool=()=>{
+        if(!root.clientWidth || !school.getClientRects().length)return;
+        allocated=root.clientWidth;
+        if(breakAtWords && school.children.length)school.textContent=name;
+        row.classList.remove('yb-whole-line','yb-break-allowed');
+        school.style.removeProperty('font-size');
+        if(allocated<257)return;
+        const baseSize=parseFloat(getComputedStyle(cell).fontSize);
+        // A very large text setting can already have reflowed the name. Measure
+        // the glyphs on all lines, not the width of the box containing them.
+        const text=document.createRange();
+        text.selectNodeContents(school);
+        const advance=[...text.getClientRects()].reduce((sum,rect)=>sum+rect.width,0);
+        const ink=advance*baseSize/parseFloat(getComputedStyle(school).fontSize);
+        if(!(ink>0))return;
+        // CSS can respond to a resize in the same frame, before the observer
+        // runs. Only the measured typeface width needs to cross that boundary.
+        if(fluid)school.style.setProperty('--yb-glyphs',String(Math.ceil(1000*ink/baseSize)/1000));
+        if(cell.clientWidth-2<ink*.85)row.classList.add('yb-whole-line');
+        const ratio=Math.min(1,Math.floor(1000*(cell.clientWidth-2)/ink)/1000);
+        if(!fluid&&ratio>=.8)school.style.fontSize=ratio+'em';
+        if(ratio<.8) {
+          row.classList.add('yb-break-allowed');
+          if(breakAtWords)school.replaceChildren('인하대학교',document.createElement('wbr'),'사범대학',document.createElement('wbr'),'부속중학교');
+        }
+      };
+      measureSchool();
+      if(document.fonts)document.fonts.ready.then(measureSchool);
+      const reflow=()=>{if(root.clientWidth!==allocated)measureSchool();};
+      if('ResizeObserver' in window)new ResizeObserver(reflow).observe(root);
+      window.addEventListener('resize',reflow,{passive:true});
+    }
     let shown, fixed=false, later=0;
     function move(){
       if(!shown)return;

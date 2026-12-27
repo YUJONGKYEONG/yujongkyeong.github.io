@@ -102,6 +102,73 @@ function firstPlant(c,t,a,phase) {
     c.restore();
   }
   sparkle(c,527,451,15,wave(phase,.85,.31));
+  // A warm reflection travels from the thumb to the far edge of the frame.
+  const press=fade(phase,.12,.55)*(1-fade(phase,1.16,1.7));
+  if(press>.003){
+    const u=fade(phase,.17,1.38);
+    c.save();c.globalAlpha*=press;
+    glow(c,293,451,31,'#fff3b39c');
+    curve(c,'#fffbd9',2.3,307,456,306+215*u,450);
+    sparkle(c,307+214*u,456-6*u,9);c.restore();
+  }
+}
+
+// The open hand presents the record. Four articulated fingers share a fixed
+// wrist. Project the links from the base joints so the tips follow arcs as
+// the fingers uncurl, with a slight delay from the index to the little finger.
+function present(c,t,phase){
+  c.save();
+  const sheet=c.createLinearGradient(1067,519,1166,606);
+  sheet.addColorStop(0,'#fdf8f1');sheet.addColorStop(1,'#fbf7f2');
+  poly(c,sheet,[[1065,515],[1150,514],[1186,530],[1195,537],[1204,551],
+    [1203,599],[1193,604],[1153,606],[1064,552]]);
+  const dark='#0b1728';
+  poly(c,'#223553',[[1212,541],[1219,575],[1198,600],[1177,600],[1151,586],
+    [1157,546],[1184,536],[1205,537]],dark,2.4);
+  const fingers=[
+    [1178,589,18, .41, [30,25,22],.36],
+    [1183,579,21, .37, [39,34,28],.29],
+    [1193,566,23, .31, [43,39,36],.17],
+    [1205,554,26, .19, [38,36,36],.03]
+  ];
+  for(let i=0;i<4;i++){
+    const [x,y,h,slope,lengths,yaw]=fingers[i],u=phase-(3-i)*.085;
+    const show=fade(u,4.65,6.2)*(1-fade(u,9.35,11.25));
+    const bend=.68-.59*show+.04*sin(1.6*t+.9*i);
+    let X=x,Y=y,Z=0,p=[x,y];
+    for(let k=0;k<3;k++){
+      const a=slope+(.09+.22*k)*bend-.045*show;
+      const l=lengths[k],b=yaw+.06*bend;
+      X-=l*cos(a)*cos(b);Y-=l*sin(a);Z-=l*sin(b);
+      const z=560/(560-Z),q=[x+(X-x)*z,y+(Y-y)*z];
+      const dx=p[0]-q[0],dy=p[1]-q[1],len=sqrt(dx*dx+dy*dy);
+      const r=h*.5*(1-.066*k)*z;
+      c.save();c.translate(...p);c.rotate(Math.atan2(dy,dx));
+      dot(c,0,0,r*.94,dark);
+      const colour=c.createLinearGradient(0,-r,0,r);
+      colour.addColorStop(0,i===3?'#8693aa':'#61748e');
+      colour.addColorStop(.47,i===3?'#435a84':'#354d70');
+      colour.addColorStop(.55,'#253955');colour.addColorStop(1,'#1b2d47');
+      const e=k===2?r*.85:r*.48;
+      c.beginPath();c.moveTo(-3,-r*.86);
+      c.quadraticCurveTo(-len*.55,-1.2*r,-len+e,-r*.96);
+      c.quadraticCurveTo(-len-1,-r*.88,-len-1,0);
+      c.quadraticCurveTo(-len+1,r*.89,-len+e,r*.93);
+      c.lineTo(-r*.4,r);c.quadraticCurveTo(2,r*.74,0,0);
+      c.lineTo(-3,-r*.86);c.closePath();c.fillStyle=colour;c.fill();pen(c,dark,2.6);c.stroke();
+      curve(c,'#0d1f37',1.5,-4,r*.15,-len+4,r*.01);
+      if(i===3){
+        curve(c,'#fff0bd',2.55,-5,-r*.77,-len*.55,-r*.98,-len+e,-r*.81);
+        const pulse=wave(phase,5.2+k*.24,.43)+.6*wave(phase,8.3+k*.24,.53);
+        if(pulse>.01){
+          c.save();c.globalAlpha*=pulse;
+          curve(c,'#69f8fa',2,-6,1,-len+6,0);glow(c,-len+6,0,8,'#40dbe0aa');c.restore();
+        }
+      }
+      c.restore();p=q;
+    }
+  }
+  c.restore();
 }
 function record(c,t,a,phase) {
   // A stroke-by-stroke reveal inside the top half of the notebook.
@@ -258,16 +325,30 @@ function wildlife(c,i,t,a) {
 function weatherLayer(c,i,t,a) {
   const x=offsets[i];
   if(a.night) {
-    c.fillStyle='rgba(6,28,69,.27)';c.fillRect(x,0,720,725);
+    const blue=c.createLinearGradient(x,0,x,724);
+    blue.addColorStop(0,'rgba(4,22,64,.79)');blue.addColorStop(.24,'rgba(14,45,88,.38)');
+    blue.addColorStop(.61,'rgba(6,28,69,.24)');blue.addColorStop(1,'rgba(2,29,62,.48)');
+    c.fillStyle=blue;c.fillRect(x,0,720,725);
     if(!a.wet && a.cloud<76){
       for(let j=0;j<17;j++){
         const k=(j*193)%718;
         if((i===0 && k>95 && k<420)||(i===1 && (k<214||k>498)))continue;
-        dot(c,x+k,9+(j*47)%67,1.25+.65*sin(t+j),'#f4fbff');
+        dot(c,x+k,9+(j*47)%67,1.4+.68*sin(t+j),'#f4fbff');
       }
       if(i===2) {
         dot(c,1987,57,20,'#fffae6');
         glow(c,1987,57,50,'#fffcda58');
+      }
+    }
+    if(i===2 && a.temp>=16 && a.temp<33 && !a.wet && a.wind<5 && a.kind!=='fog') {
+      // A warm, still night by the creek. Keep the lights in the grass.
+      for(let j=0;j<7;j++){
+        const u=t*(.64+.055*j)+j*7.37;
+        const cx=1485+j*94+19*sin(u*1.37)+9*sin(u*2.41);
+        const cy=577+48*cos(u*.9)+12*sin(u*2.51);
+        const light=Math.pow(.5+.5*sin(u*2.8),2.4);
+        c.save();c.globalAlpha*=light;
+        glow(c,cx,cy,16,'#ffed7eac');dot(c,cx,cy,2.35,'#fffdd1');c.restore();
       }
     }
   } else if(a.sun) {
@@ -330,7 +411,7 @@ export function drawPanel(c,i,t,weather) {
   const ratioX=c.canvas.width/718,ratioY=c.canvas.height/724;
   c.setTransform(ratioX,0,0,ratioY,-offsets[i]*ratioX,0);
   c.clearRect(offsets[i]-2,-2,724,728);c.save();
-  if(i===0)firstPlant(c,t,a,p);else if(i===1)record(c,t,a,p);else creek(c,t,a,p);
+  if(i===0)firstPlant(c,t,a,p);else if(i===1){record(c,t,a,p);present(c,t,p);}else creek(c,t,a,p);
   optics(c,i,t,p);face(c,i,t,a);grass(c,i,t,a);
   wildlife(c,i,t,a);
   weatherLayer(c,i,t,a);c.restore();
