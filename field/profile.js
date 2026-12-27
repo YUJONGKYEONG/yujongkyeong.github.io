@@ -1,7 +1,6 @@
 // Behaviours shared by the Tistory article (also /m/) and the standalone profile.
 (() => {
   'use strict';
-  const base = new URL('.',document.currentScript.src);
   const init = () => {
     const root = document.getElementById('yjk-profile-20261125');
     if (!root || root.dataset.bookReady) return;
@@ -195,8 +194,6 @@
       for (const t of tracks){const i=t.docs.indexOf(target);if(i>=0)t.to(i,false);}
     }
     window.addEventListener('hashchange',direct);direct();
-    const art=one('.yb-intro .field-story');
-    if(art) import(new URL('scene.mjs',base).href).then(m=>m.mount(art)).catch(()=>{/* static art remains */});
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
