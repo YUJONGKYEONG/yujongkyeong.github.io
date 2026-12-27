@@ -28,7 +28,7 @@ body.yjk-home #yjk-profile-20261125{width:min(1160px,calc(100% - 80px));padding:
   border-radius:6px;clip-path:inset(100%);height:1px;width:1px;white-space:nowrap;overflow:hidden;
 }
 #yjk-profile-20261125 .profile-skip-link:focus{clip-path:none;height:auto;width:auto}
-/* A small, static portrait and signature. The illustrated weather story lives on the blog home. */
+/* A static portrait and signature. The illustrated weather story lives on the blog home. */
 #yjk-profile-20261125 .yb-intro {
   margin-bottom:clamp(18px,2.8cqi,32px);
   background:
@@ -43,7 +43,7 @@ body.yjk-home #yjk-profile-20261125{width:min(1160px,calc(100% - 80px));padding:
 }
 #yjk-profile-20261125 .yb-person{display:flex;align-items:center;justify-content:center;gap:clamp(22px,3.2cqi,38px);min-width:0;max-width:100%;flex-wrap:wrap}
 #yjk-profile-20261125 .profile-img {
-  flex:none;margin:0;width:clamp(140px,14.75cqi,170px);aspect-ratio:701/897;height:auto;
+  flex:none;margin:0;width:clamp(165px,19cqi,220px);aspect-ratio:701/897;height:auto;
   border:4px solid #fff;border-radius:20px;object-fit:cover;
   box-shadow:0 0 0 1px #adcfc3,5px 6px 0 -1px #ffdf58,0 10px 20px #123f4610;
 }
@@ -54,9 +54,15 @@ body.yjk-home #yjk-profile-20261125{width:min(1160px,calc(100% - 80px));padding:
 #yjk-profile-20261125 .name-hangul{font-weight:830;letter-spacing:.085em;padding-left:.085em;white-space:nowrap}
 #yjk-profile-20261125 .name-hanja{
   font-family:"Noto Serif CJK KR","Batang",serif;display:inline-flex;align-items:baseline;
-  font-size:.69em;line-height:1.24;letter-spacing:0;white-space:nowrap;font-weight:400;color:#24666d;
+  font-size:1em;line-height:1.14;letter-spacing:0;white-space:nowrap;font-weight:400;color:#24666d;
 }
-#yjk-profile-20261125 .name-calligraphy{font-size:1.07em}
+#yjk-profile-20261125 .name-calligraphy{font-size:inherit}
+/* Match the ink height of the broad clerical script to the Hangul line. */
+#yjk-profile-20261125 .name-calligraphy.name-fonts-ready{transform:scaleY(1.32);transform-origin:50% 55%}
+@container book (max-width:267px){
+  #yjk-profile-20261125 .yb-identity .name-header{font-size:clamp(1.4rem,11.8cqi,1.95rem)}
+  #yjk-profile-20261125 .yb-identity .yb-person{gap:12px}
+}
 #yjk-profile-20261125 .yb-nav {display:flex;gap:5px;align-items:center;padding:4px;border:1px solid var(--border);border-radius:32px;background:#fff}
 #yjk-profile-20261125 .yb-nav a {display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:44px;line-height:1.4;font-size:1.025rem;font-weight:700;padding:9px 16px;letter-spacing:-.035em;border-radius:26px;color:#154b43}
 #yjk-profile-20261125 .yb-nav .yb-docs {background:var(--leaf);color:white}
@@ -93,6 +99,7 @@ body.yjk-home #yjk-profile-20261125{width:min(1160px,calc(100% - 80px));padding:
 #yjk-profile-20261125 .yb-study .yb-year+br {display:none}
 #yjk-profile-20261125 .content {min-width:0;max-width:100%;padding:0;margin:0}
 #yjk-profile-20261125 .content>p:first-child {font-size:1.25rem;line-height:1.9;text-wrap:pretty;margin:0 0 28px;padding:24px var(--gutter);background:#edf7f3;border-radius:0 16px 16px 0;border-left:4px solid #13765b}
+#yjk-profile-20261125 .content .yb-viewpoint{display:block;margin-block:.85em;word-break:keep-all;overflow-wrap:anywhere}
 #yjk-profile-20261125 .content>p:first-child a {text-decoration:underline;text-decoration-color:#78b1a5}
 #yjk-profile-20261125 .media-container {width:min(100%,920px);background:#f0f6f6;border:1px solid #c9dad7;padding:8px;margin:32px auto 54px;border-radius:17px}
 #yjk-profile-20261125 .media-container iframe {display:block;width:100%;height:auto;max-width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
@@ -234,7 +241,7 @@ body.yjk-home #yjk-profile-20261125{width:min(1160px,calc(100% - 80px));padding:
 @container book (max-width:865px) {
   #yjk-profile-20261125 .yb-identity {justify-content:center;padding:22px 12px 16px;gap:21px}
   #yjk-profile-20261125 .yb-person {flex-basis:100%;gap:clamp(20px,5.7cqi,32px)}
-  #yjk-profile-20261125 .profile-img {width:clamp(98px,31cqi,140px);border-width:3px;border-radius:16px}
+  #yjk-profile-20261125 .profile-img {width:clamp(116px,40cqi,182px);border-width:3px;border-radius:16px}
   #yjk-profile-20261125 .name-header {font-size:clamp(1.95rem,9.6cqi,2.8rem)}
   #yjk-profile-20261125 .yb-intro {background-size:100% 31%,auto,auto;background-position:right bottom,12px -4px,center;border-radius:18px}
 }
@@ -306,7 +313,7 @@ body.yjk-home #yjk-profile-20261125{width:min(1160px,calc(100% - 80px));padding:
 /* A reader may enlarge only the text, without changing the screen width. */
 @container book (max-width:19.5rem) {
   #yjk-profile-20261125 .yb-person {gap:16px}
-  #yjk-profile-20261125 .profile-img {width:clamp(84px,32.5cqi,98px)}
+  #yjk-profile-20261125 .profile-img {width:clamp(90px,39cqi,116px)}
 }
 @container book (max-width:18rem) {
   #yjk-profile-20261125 .yb-nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:18px;gap:3px}
@@ -338,9 +345,12 @@ body.yjk-home #yjk-profile-20261125{width:min(1160px,calc(100% - 80px));padding:
   #yjk-profile-20261125 :is(.yb-nav a,.external-links a,.slide-nav a) {transition:background-color .17s,color .17s}
 }
 @media(prefers-reduced-motion:reduce){#yjk-profile-20261125 *{transition:none!important;scroll-behavior:auto!important}}
+@media screen and (min-resolution:3.2dppx) {
+  #yjk-profile-20261125 .profile-img{max-width:min(100%,175px)}
+}
 @media print {
   #yjk-profile-20261125 .yb-intro{background:none;border:none}
-  #yjk-profile-20261125 .profile-img{width:86px;box-shadow:none}
+  #yjk-profile-20261125 .profile-img{width:122px;box-shadow:none}
   body.yjk-home #yjk-profile-20261125,#yjk-profile-20261125 {width:100%;padding:0;background:#fff;font-size:12pt;color:#101d21;container-type:normal}
   #yjk-profile-20261125 :is(.yb-nav,.media-container,.slide-nav,.swipe-hint,.yb-end,.tooltiptext){display:none!important}
   #yjk-profile-20261125 .evidence-track{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}
