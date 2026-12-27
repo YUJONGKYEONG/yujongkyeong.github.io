@@ -1,4 +1,8 @@
 /* Shared by the personal site and the Tistory introduction. No global article rules. */
+/* Keep an oversized embed inside the native mobile article after rotation. */
+@media screen {
+  article#mainContent.mobile-article:has(#yjk-profile-20261125){max-inline-size:100%;overflow-x:auto}
+}
 html:has(body.yjk-home){background:#f6faf7;scroll-padding-top:1rem}
 body.yjk-home{margin:0;background:linear-gradient(180deg,#eaf6ef 0,#fbfdfb 620px,#f7faf7 1100px);border-top:5px solid #075b47}
 body.yjk-home #yjk-profile-20261125{width:min(1160px,calc(100% - 80px));padding:24px 0 56px}
