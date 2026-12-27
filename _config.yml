@@ -1,5 +1,27 @@
-# Group images in the repository while keeping published URLs unchanged.
+# site 아래에서 자료를 나눈다. 웹 주소를 유지하려면 각 permalink를 그대로 둔다.
+collections_dir: site
 collections:
+  # 프로필 사진과 증빙 자료
   profile_media:
+    output: true
+    permalink: "/:path"
+  # 프로필 서식과 동작
+  profile:
+    output: true
+    permalink: "/field/:path"
+  # 티스토리 홈 만평과 날씨
+  cover:
+    output: true
+    permalink: "/field/:path"
+  # 이름 글꼴과 출처 자료
+  fonts:
+    output: true
+    permalink: "/fonts/:path"
+  # 위키용 참고 자료
+  reference:
+    output: true
+    permalink: "/:path"
+  # 검색 로봇 설정과 사이트맵
+  search:
     output: true
     permalink: "/:path"
