@@ -1,0 +1,5 @@
+# Group images in the repository while keeping published URLs unchanged.
+collections:
+  profile_media:
+    output: true
+    permalink: "/:path"
