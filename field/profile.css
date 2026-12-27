@@ -327,6 +327,10 @@ body.yjk-home #yjk-profile-20261125{width:min(1160px,calc(100% - 80px));padding:
   #yjk-profile-20261125 .infobox .yb-study li+li {margin-top:.82em}
   #yjk-profile-20261125 .infobox .yb-study li::before {inset-block-start:.8em}
 }
+/* The dedicated Tistory mobile reader is separate from the blog skin. */
+@media screen and (max-width:360px){
+  #mainContent.mobile-article:has(#yjk-profile-20261125){max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+}
 @media(max-width:900px){body.yjk-home #yjk-profile-20261125{width:calc(100% - 40px);padding:19px 0 40px}}
 @media(max-width:600px){body.yjk-home #yjk-profile-20261125{width:calc(100% - 24px);padding:16px 0 32px}}
 @media(prefers-reduced-motion:no-preference){
