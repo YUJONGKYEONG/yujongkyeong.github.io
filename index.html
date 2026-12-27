@@ -64,243 +64,79 @@
 
   <!-- SEO 끝 -->
   
-<style>
-/* 2027 profile: warm paper with forest and sage green accents. */
-:root {
-  --bg-color:#f7f2e6; --text-color:#244553; --header-color:#153d56;
-  --border-color:#d8cfb9; --accent-color:#17664e; --bg-light:#f3eddc;
-  --white:#fffef9; --green:#19583f; --navy:#153d56; --cream:#fbf2da;
-  --mint:#eaf2df; --sage:#b8d8c4; --muted:#435e4c;
-  --shadow-light:0 3px 14px rgba(72,55,23,.05);
-  --shadow-medium:0 12px 34px rgba(72,55,23,.08);
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:28px;background:var(--bg-color)}
-body{max-width:1160px;margin:0 auto;padding:56px 40px 72px;font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:1.25rem;line-height:1.8;color:var(--text-color);overflow-wrap:anywhere;word-break:keep-all}
-body::before{content:"";display:block;position:absolute;top:0;left:0;right:0;height:6px;background:var(--green)}
-::selection{background:var(--sage);color:var(--navy)}
-img{max-width:100%;height:auto;vertical-align:middle}
-a{color:var(--accent-color);text-decoration-thickness:1px;text-underline-offset:4px}
-a:hover{color:#165f96;text-decoration:underline}
-button{font:inherit;touch-action:manipulation}
-a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #2373ae;outline-offset:5px;border-radius:3px}
-h1,h2,h3,h4{color:var(--header-color);line-height:1.4;letter-spacing:-.04em;word-break:keep-all}
-h2{font-size:2rem;margin:64px 0 24px;padding-bottom:18px;border-bottom:1px solid var(--border-color)}h3{font-size:1.5rem;margin:28px 0 16px}h4{font-size:1.25rem}
-p{margin:16px 0;text-align:left}
-ul{padding-left:24px}li{margin-bottom:10px}li::marker{color:var(--green)}
-.infobox{display:block;width:100%;margin:0 0 44px;padding:0;border:1px solid var(--border-color);border-radius:12px;background:var(--white);box-shadow:var(--shadow-medium);border-spacing:0}
-.infobox{--portrait-size:310px}
-.infobox tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;padding:0 32px 20px}
-.infobox tr{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;min-width:0;margin:0;border-bottom:1px solid var(--border-color);padding:17px 0}
-.infobox tr:first-child{grid-column:1/-1;display:block;margin:0 -32px 12px;padding:0;border:0}
-.infobox tr:first-child td{
-  display:grid;
-  grid-template-columns:minmax(0,var(--portrait-size)) minmax(0,1fr);
-  align-items:center;
-  gap:clamp(38px,6vw,80px);
-  padding:clamp(34px,5vw,60px)!important;
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  border-radius:11px 11px 0 0;
-  background:linear-gradient(110deg,#163e2f,var(--green) 65%,#236146);
-}
-.infobox tr:first-child td::after{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  pointer-events:none;
-  top:-130px;
-  right:-142px;
-  width:360px;
-  aspect-ratio:1;
-  border:1px solid rgba(184,216,196,.34);
-  border-radius:50%;
-  box-shadow:0 0 0 30px rgba(184,216,196,.065),0 0 0 62px rgba(184,216,196,.04);
-}
-.profile-img{
-  display:block;
-  width:var(--portrait-size);
-  max-width:100%;
-  height:auto;
-  border:0;
-  padding:0;
-  background:transparent;
-  object-fit:contain;
-}
-.name-header{
-  color:var(--white);
-  font-size:clamp(1.75rem,3.2vw,2.375rem);
-  font-weight:800;
-  letter-spacing:-.055em;
-  line-height:1.12;
-  text-align:left;
-  margin:0;
-  padding:0;
-  border:0;
-}
-.name-hangul{letter-spacing:.08em}
-.name-hanja{
-  display:block;
-  margin-top:.65rem;
-  font-family:"Noto Serif CJK KR","Noto Serif KR","Batang",serif;
-  font-size:inherit;
-  font-weight:500;
-  letter-spacing:inherit;
-  color:var(--cream);
-}
-.name-header::after{content:"";display:block;width:52px;height:3px;margin-top:23px;background:var(--sage)}
-.infobox th,.infobox td{display:block;min-width:0;padding:0;text-align:left;vertical-align:top;border:0;background:transparent;font-size:1.25rem;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
-.infobox th{color:var(--green);font-size:1rem;font-weight:750;letter-spacing:.02em;padding-top:2px}
-.infobox tr:nth-child(7),.infobox tr:nth-child(8){grid-column:1/-1;grid-template-columns:minmax(0,1fr);gap:6px}
-.infobox tr:last-child{border-bottom:0;margin:0}
-.infobox ul{padding-left:19px;margin:0}.infobox li{margin-bottom:6px}.infobox li:last-child{margin-bottom:0}
-.infobox a{text-decoration:none}.infobox a:hover{text-decoration:underline}
-.profile-skip-link{position:fixed;top:12px;left:12px;z-index:2000;display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;background:var(--sage);color:var(--navy);border:2px solid var(--navy);border-radius:6px;font-size:1rem;font-weight:700;text-decoration:none;transform:translateY(calc(-100% - 24px))}.profile-skip-link:focus{transform:translateY(0)}.profile-skip-link:focus-visible{outline:3px solid #2373ae;outline-offset:4px}
-.content{min-width:0}
-.content>p:first-child{font-size:1.25rem;line-height:1.8;padding:30px 34px;background:var(--cream);border-left:4px solid var(--green);border-radius:0 10px 10px 0;margin:0 0 38px!important}
-.content>p:first-child strong{color:var(--navy)}
-.media-container{text-align:center;margin:38px auto 56px;padding:10px;background:var(--white);border:1px solid var(--border-color);border-radius:12px;box-shadow:var(--shadow-light)}
-.media-container iframe{display:block;width:100%;max-width:100%;aspect-ratio:16/9;height:auto;margin:0 auto;border:0;border-radius:5px}
-.big-box{padding:32px 38px;margin:40px 0 54px;background:var(--white);border:1px solid var(--border-color);border-top:5px solid var(--green);border-radius:5px 5px 12px 12px;box-shadow:var(--shadow-light)}
-.big-box h2{margin-top:0}.big-box ul{margin:0;padding-left:21px}.big-box li{padding-left:6px}
-.content>h2{display:flex;align-items:center;gap:15px}
-.content>h2::before{
-  content:"";
-  display:block;
-  flex:none;
-  box-sizing:border-box;
-  width:9px;
-  height:25px;
-  color:var(--green);
-  border:0 solid currentColor;
-  border-left-width:9px;
-  border-radius:50%;
-}
-.content>ul:not(.external-links){margin:0 0 24px;padding-left:24px;text-align:left}.content>ul:not(.external-links)>li{padding:5px 0 5px 7px}
-.external-links{display:flex;gap:12px;flex-wrap:wrap;list-style:none;padding:0!important;margin:0}
-.external-links li{margin:0;padding:0!important}.external-links a{display:flex;min-height:48px;align-items:center;padding:10px 20px;background:var(--white);border:1px solid var(--border-color);border-radius:6px;text-decoration:none;font-size:1rem;font-weight:650}
-.external-links a:hover{background:var(--mint);border-color:var(--green)}
-.categories{margin-top:40px;padding:26px 0;border-block:1px solid var(--border-color);font-size:1rem;line-height:2.1;color:var(--muted)}
-.categories strong{color:var(--navy)}.categories a,.categories .category-label{display:inline;margin-right:12px}.categories a{text-decoration:none}.categories a:hover{text-decoration:underline}
-.content>div[style]{background:var(--mint)!important;border-color:var(--border-color)!important;border-radius:12px!important;box-shadow:none!important}
-.content>div[style]>p{color:var(--navy)!important;text-align:center}
-.content>div[style]>div{gap:10px!important}
-.content>div[style] a{background:var(--white)!important;color:var(--green)!important;box-shadow:none!important;border:1px solid #aac8b8;border-radius:5px!important;padding:8px 13px!important;font-size:1rem;min-height:44px;display:inline-flex;align-items:center}
-.content>div[style] a:hover{background:var(--sage)!important;border-color:var(--green)}
-.footnotes{padding:24px 28px;background:var(--white);border:1px solid var(--border-color);border-radius:10px;font-size:1.125rem;line-height:1.8}
-.footnotes p{margin:12px 0}.footnotes p+p{padding-top:12px;border-top:1px solid var(--border-color)}
-.tooltip{font-size:1rem;position:relative;display:inline-block;cursor:help;color:var(--accent-color)}
-.tooltip-trigger{appearance:none;border:0;padding:0 2px;background:transparent;color:inherit;font:inherit;line-height:inherit;cursor:help}
-.tooltip .tooltiptext{visibility:hidden;width:min(340px,calc(100vw - 32px));background:var(--navy);color:#fff;text-align:left;border-radius:8px;padding:18px;position:absolute;z-index:100;bottom:130%;left:50%;transform:translateX(-50%);opacity:0;transition:opacity .18s;box-shadow:0 10px 30px rgba(21,61,86,.2);font-size:1.125rem;line-height:1.8;pointer-events:auto}
-.tooltip .tooltiptext::after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--navy)}
-.tooltip a{color:var(--cream);text-decoration:underline}
-.evidence-citation{font-size:1rem;margin-left:.2em;white-space:nowrap}.evidence-citation a{font-weight:650;text-decoration:none}.evidence-citation a:hover{text-decoration:underline}
-.evidence-library{margin:56px 0;padding:32px;background:var(--white);border:1px solid var(--border-color);border-radius:12px;box-shadow:var(--shadow-light)}
-.evidence-library>h2{margin-top:0}
-.evidence-index{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
-.evidence-index a{display:inline-flex;align-items:center;min-height:44px;padding:8px 17px;border:1px solid #afcbbb;border-radius:5px;background:var(--mint);color:var(--green);font-size:1rem;font-weight:650;text-decoration:none;white-space:nowrap}
-.evidence-index a:hover{background:var(--sage);border-color:var(--green)}
-.evidence-group{scroll-margin-top:24px;min-width:0}.evidence-group+.evidence-group{margin-top:44px}
-.evidence-group-header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px;border-bottom:1px solid var(--border-color);padding-bottom:14px}
-.evidence-group-header h3{flex:1;margin:0}.evidence-count{font-size:1rem;color:var(--green);white-space:nowrap;background:var(--mint);border-radius:4px;padding:3px 10px}
-.swipe-hint{margin:0 0 14px;color:var(--muted);font-size:1.125rem;text-align:left}
-.evidence-track{display:flex;gap:20px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:inline mandatory;scrollbar-color:#7a9f90 #edf5f1;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:4px 4px 18px;min-width:0}
-.evidence-track::-webkit-scrollbar{height:10px}.evidence-track::-webkit-scrollbar-track{background:#edf5f1;border-radius:8px}.evidence-track::-webkit-scrollbar-thumb{border:2px solid #edf5f1;border-radius:8px;background:#7a9f90}
-.evidence-card,.award-card{flex:0 0 min(320px,calc(100% - 4px));min-width:0;overflow:hidden;scroll-margin-inline:12px;scroll-snap-align:start;scroll-snap-stop:always;border:1px solid var(--border-color);border-radius:8px;background:var(--white);box-shadow:var(--shadow-light)}
-.evidence-card:target,.award-card:target{border-color:var(--green);box-shadow:0 0 0 3px var(--sage)}
-.evidence-media,.award-media{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:min(410px,62vh);padding:18px;background:var(--bg-light);color:inherit;text-decoration:none}
-.evidence-media img,.award-media img{width:100%;height:100%;object-fit:contain;transition:transform .18s ease}.evidence-media:hover img,.award-media:hover img{transform:scale(1.015)}
-.evidence-card-body,.award-card figcaption{padding:20px;color:var(--text-color);font-size:1.125rem;text-align:left;line-height:1.8}
-.evidence-card-body h4{margin:0 0 9px}.evidence-card-body p{margin:6px 0}
-.evidence-actions{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px}.evidence-actions a{display:inline-flex;align-items:center;min-height:44px;font-size:1rem;font-weight:650;text-decoration:none}.evidence-actions a:hover{text-decoration:underline}
-.pdf-sheet{display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(85%,260px);min-height:300px;padding:26px 20px;border:1px solid var(--border-color);border-radius:4px;background:var(--white);box-shadow:0 8px 22px rgba(21,61,86,.08);text-align:center}
-.pdf-badge{display:inline-block;margin-bottom:18px;padding:5px 10px;border-radius:4px;background:var(--green);color:var(--white);font-size:1rem;font-weight:700;letter-spacing:.08em}.pdf-sheet strong{color:var(--navy)}.pdf-sheet small{font-size:1.125rem;margin-top:10px;color:var(--muted)}
-.slide-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}.slide-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--border-color);border-radius:5px;background:var(--white);color:var(--green);font-weight:650;text-decoration:none}.slide-nav a:hover{background:var(--mint);border-color:var(--green)}
-.award-gallery{margin:40px 0 56px}.award-card{margin:0}
-.screen-reader-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:900px){
- body{padding:36px 24px 56px}.infobox tbody{grid-template-columns:minmax(0,1fr);padding:0 24px 16px}.infobox tr:first-child{margin-inline:-24px}.infobox{--portrait-size:245px}.infobox tr:first-child td{gap:38px;padding:36px!important}
- .tooltip .tooltiptext{position:fixed;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:calc(100vw - 32px);max-width:420px;max-height:80vh;overflow-y:auto;z-index:1000}.tooltip .tooltiptext::after{display:none}
-}
-@media(max-width:600px){
- body{padding:24px 16px 42px}.infobox{margin-bottom:30px}.infobox tbody{display:block;padding:0 18px 12px}.infobox tr{grid-template-columns:60px minmax(0,1fr);gap:10px;padding-block:15px;margin:0!important}.infobox tr:first-child{margin:0 -18px 8px!important}.infobox{--portrait-size:clamp(176px,52vw,215px)}.infobox tr:first-child td{display:flex;flex-direction:column;gap:24px;padding:32px 20px 28px!important}.name-header{font-size:1.75rem;text-align:center}.name-header::after{margin:16px auto 0;width:36px}.infobox tr:first-child td::after{width:200px;top:-96px;right:-120px}.infobox ul{padding-left:16px}.infobox li{margin-bottom:9px}
- .content>p:first-child{padding:22px;margin-bottom:28px!important}.media-container{margin:28px 0 38px;padding:6px}.big-box{padding:24px 22px;margin:32px 0 38px}h2{font-size:1.75rem;margin:44px 0 20px;padding-bottom:14px}h3{font-size:1.375rem}.content>h2{gap:12px}.content>h2::before{width:7px;height:21px;border-left-width:7px}.content>ul:not(.external-links){padding-left:19px}
- .evidence-library{padding:22px 16px;margin:38px 0}.evidence-index{gap:8px}.evidence-index a{padding:8px 13px}.evidence-track{gap:14px;padding-inline:3px}.evidence-card,.award-card{flex-basis:min(calc(100% - 4px),320px);scroll-margin-inline:0}.evidence-media,.award-media{height:clamp(274px,54vh,340px);padding:12px}.evidence-card-body,.award-card figcaption{padding:16px}.evidence-group-header{align-items:center;gap:8px}.evidence-count{padding:3px 7px}.award-gallery{margin:30px 0 40px}.pdf-sheet{width:100%;min-height:250px;padding:16px 12px}.evidence-actions{gap:6px 12px}
- .footnotes{padding:18px}.external-links{gap:10px}.external-links li{flex:1 1 135px}.external-links a{justify-content:center;padding:10px 12px}.categories{margin-top:32px;padding-block:20px}.content>div[style]{margin:36px 0 24px!important;padding:22px 16px!important}.content>div[style] a{padding:7px 10px!important}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-@media print{body{max-width:none;padding:0;background:white;font-size:15pt}.infobox,.big-box,.evidence-library{box-shadow:none}.infobox tr:first-child td{background:white}.name-header,.name-hanja{color:#153d56}.infobox{--portrait-size:120px}.infobox tr:first-child td::after{display:none}.evidence-track{display:flex;flex-wrap:wrap;overflow:visible}.evidence-card,.award-card{break-inside:avoid}.tooltip .tooltiptext{display:none}.media-container{display:none}a{color:inherit}}
-
-
-/* Keep the full school name together on narrow screens. */
-.infobox .school-name-nowrap{display:inline-block;white-space:nowrap}
-@media(max-width:360px){.infobox .school-name-nowrap{font-size:.9em;letter-spacing:-.01em}}
-@media(max-width:340px){.infobox .school-name-nowrap{font-size:.85em;letter-spacing:-.02em}}
-
-
-</style>
+<link rel="stylesheet" href="/field/scene.css">
+<link rel="stylesheet" href="/field/profile.css">
 <link rel="stylesheet" href="/fonts/profile-name.css?v=2">
 <script defer src="/fonts/profile-name.js"></script>
 </head>
-<body>
+<body class="yjk-home">
+<main id="yjk-profile-20261125" class="yjk-profile-wrapper">
 <a class="profile-skip-link" href="#profile-content">본문으로 바로가기</a>
 
-<table class="infobox">
-  <tr><td colspan="2" style="text-align:center;padding:16px">
-    <img class="profile-img" src="portrait-rounded.svg" width="701" height="897" alt="유종경 프로필">
-    <h1 class="name-header"><span class="name-hangul">유종경</span><span class="name-hanja">(<span class="name-calligraphy"><span class="name-mix"><span class="name-mix-base">劉</span></span>鍾景</span>)</span></h1>
-  </td>
-  </tr>
-  <tr><th>출생</th><td>1990년 11월 20일 (<span id="age">35</span>세)<br></td></tr>
-  <tr><th>출생지</th><td>대한민국 <a href="https://ko.wikipedia.org/wiki/서울">서울</a></td></tr>
-  <tr><th>본관</th><td><a href="https://ko.wikipedia.org/wiki/강릉_유씨">강릉 유씨(江陵 劉氏)</a> <a href="https://ko.wikipedia.org/wiki/강릉_유씨#분파">경력공파(經歷公派)</a><sup class="tooltip"><button type="button" class="tooltip-trigger" aria-label="각주 1 보기" aria-controls="footnote-popup-1" aria-expanded="false">[1]</button><span class="tooltiptext" id="footnote-popup-1">경력공파 23세 종(鍾)○ 항렬.</span></sup></td></tr>
-  <tr><th>종교</th><td><a href="https://ko.wikipedia.org/wiki/무종교">무종교</a> (<a href="https://ko.wikipedia.org/wiki/무신론">무신론</a>)</td></tr>
-  <tr><th>군복무</th><td><a href="https://ko.wikipedia.org/wiki/해병대">해병대</a> 병장 만기전역<sup class="evidence-citation" id="ref-4"><a href="#proof-military" aria-label="병적증명서로 이동">[4]</a></sup></td></tr>
-  <tr>
-    <th>학력</th>
+<div class="yb-intro" id="intro">
+  <div class="yb-identity">
+    <div class="yb-person"><img class="profile-img" src="portrait-rounded.svg" width="701" height="897" alt="유종경 프로필">
+      <h1 class="name-header"><span class="name-hangul">유종경</span><span class="name-hanja">(<span class="name-calligraphy"><span class="name-mix"><span class="name-mix-base">劉</span></span>鍾景</span>)</span></h1></div>
+    <nav class="yb-nav" aria-label="프로필 바로가기">
+      <a href="#education">학력</a>
+      <a href="#story">약력</a>
+      <a class="yb-docs" href="#evidence">증빙 자료</a>
+      <a href="#links">외부 링크</a>
+    </nav>
+  </div>
+  <figure class="field-story yb-art"><img class="fs-poster" src="/field/together.webp" width="2172" height="724" fetchpriority="high" alt="유종경이 새싹을 골라 보여 주고 로봇은 보이는 잎만 그린다. 두 친구가 함께 돋보기로 관찰한다."></figure>
+</div>
+<table class="infobox" aria-label="기본 정보">
+  <tbody>
+  
+  <tr><th scope="row">출생</th><td>1990년 11월 20일</td></tr>
+  <tr><th scope="row">출생지</th><td>대한민국 <a href="https://ko.wikipedia.org/wiki/서울">서울</a></td></tr>
+  <tr><th scope="row">본관</th><td><a href="https://ko.wikipedia.org/wiki/강릉_유씨">강릉 유씨(江陵 劉氏)</a> <a href="https://ko.wikipedia.org/wiki/강릉_유씨#분파">경력공파(經歷公派)</a><sup class="tooltip"><button type="button" class="tooltip-trigger" aria-label="각주 1 보기" aria-controls="footnote-popup-1" aria-expanded="false">[1]</button><span class="tooltiptext" id="footnote-popup-1">경력공파 23세 종(鍾)○ 항렬.</span></sup></td></tr>
+  <tr><th scope="row">종교</th><td><a href="https://ko.wikipedia.org/wiki/무종교">무종교</a> (<a href="https://ko.wikipedia.org/wiki/무신론">무신론</a>)</td></tr>
+  <tr><th scope="row">군복무</th><td><a href="https://ko.wikipedia.org/wiki/해병대">해병대</a> 병장 <span class="yb-attached">만기전역<sup class="evidence-citation" id="ref-4"><a href="#proof-military" aria-label="병적증명서로 이동">[4]</a></sup></span></td></tr>
+  <tr id="education" class="yb-study yb-wide">
+    <th scope="row">학력</th>
     <td>
       <ul>
-        <li>2003년 <a href="https://ko.wikipedia.org/wiki/인성초등학교">인성초등학교</a></li>
-        <li>2006년 <a class="school-name-nowrap" href="https://ko.wikipedia.org/wiki/인하대학교사범대학부속중학교">인하대학교사범대학부속중학교</a></li>
-        <li>2009년 <a href="https://ko.wikipedia.org/wiki/학익고등학교">학익고등학교</a></li>
-        <li>2015년 <a href="https://ko.wikipedia.org/wiki/서일대학교">서일대학교</a> 연극과 예술전문학사<sup class="evidence-citation" id="ref-5"><a href="#proof-seoil" aria-label="서일대학교 졸업 증명서로 이동">[5]</a></sup></li>
-        <li>2015년 <a href="https://ko.wikipedia.org/wiki/방송통신대학교">방송통신대학교</a> 문화교양학과 중퇴</li>
-        <li>2018년 <a href="https://ko.wikipedia.org/wiki/원광대학교">원광대학교</a> 철학과 중퇴</li>
-        <li>2026년 <a href="https://ko.wikipedia.org/wiki/방송통신대학교">방송통신대학교</a> 유아교육과·<wbr>국어국문학과 교육학사·<wbr>문학사<sup class="evidence-citation" id="ref-6"><a href="#proof-knou" aria-label="한국방송통신대학교 졸업 증명서로 이동">[6]</a></sup></li>
+        <li><span class="yb-year">2003년</span> <span class="yb-degree"><a href="https://ko.wikipedia.org/wiki/인성초등학교">인성초등학교</a></span></li>
+        <li><span class="yb-year">2006년</span> <span class="yb-degree"><a class="school-name-nowrap" href="https://ko.wikipedia.org/wiki/인하대학교사범대학부속중학교">인하대학교사범대학부속중학교</a></span></li>
+        <li><span class="yb-year">2009년</span> <span class="yb-degree"><a href="https://ko.wikipedia.org/wiki/학익고등학교">학익고등학교</a></span></li>
+        <li><span class="yb-year">2015년</span> <span class="yb-degree"><a href="https://ko.wikipedia.org/wiki/서일대학교">서일대학교</a> 연극과 <span class="yb-attached">예술전문학사<sup class="evidence-citation" id="ref-5"><a href="#proof-seoil" aria-label="서일대학교 졸업 증명서로 이동">[5]</a></sup></span></span></li>
+        <li><span class="yb-year">2015년</span> <span class="yb-degree"><a href="https://ko.wikipedia.org/wiki/방송통신대학교">방송통신대학교</a> 문화교양학과 중퇴</span></li>
+        <li><span class="yb-year">2018년</span> <span class="yb-degree"><a href="https://ko.wikipedia.org/wiki/원광대학교">원광대학교</a> 철학과 중퇴</span></li>
+        <li><span class="yb-year">2026년</span> <span class="yb-degree"><a href="https://ko.wikipedia.org/wiki/방송통신대학교">방송통신대학교</a> <span class="yb-pair"><span>유아교육과·</span><span>국어국문학과</span></span> <span class="yb-pair"><span>교육학사·</span><span class="yb-attached">문학사<sup class="evidence-citation" id="ref-6"><a href="#proof-knou" aria-label="한국방송통신대학교 졸업 증명서로 이동">[6]</a></sup></span></span></span></li>
       </ul>
     </td>
   </tr>
-  <tr>
-    <th>자격</th>
+  <tr class="yb-qual yb-wide">
+    <th scope="row">자격</th>
     <td>
       <ul>
-        <li>유치원 정교사(2급)<sup class="evidence-citation" id="ref-7"><a href="#proof-teacher" aria-label="유치원 정교사 2급 자격증으로 이동">[7]</a></sup></li>
-        <li>생활스포츠지도사 2급(보디빌딩)<sup class="evidence-citation" id="ref-8"><a href="#proof-sports" aria-label="생활스포츠지도사 자격증으로 이동">[8]</a></sup></li>
-        <li>보육교사 2급<sup class="evidence-citation" id="ref-12"><a href="#proof-childcare-teacher" aria-label="보육교사 2급 자격증으로 이동">[12]</a></sup></li>
+        <li>유치원 <span class="yb-attached">정교사(2급)<sup class="evidence-citation" id="ref-7"><a href="#proof-teacher" aria-label="유치원 정교사 2급 자격증으로 이동">[7]</a></sup></span></li>
+        <li>생활스포츠지도사 <span class="yb-attached">2급(보디빌딩)<sup class="evidence-citation" id="ref-8"><a href="#proof-sports" aria-label="생활스포츠지도사 자격증으로 이동">[8]</a></sup></span></li>
+        <li>보육교사 <span class="yb-attached">2급<sup class="evidence-citation" id="ref-12"><a href="#proof-childcare-teacher" aria-label="보육교사 2급 자격증으로 이동">[12]</a></sup></span></li>
       </ul>
     </td>
   </tr>
-  <tr><th>정당</th><td><a href="https://ko.wikipedia.org/wiki/무소속">무소속</a></td></tr>
+  <tr><th scope="row">정당</th><td><a href="https://ko.wikipedia.org/wiki/무소속">무소속</a></td></tr>
+  </tbody>
 </table>
-
-<div class="clear"></div>
 
 <div class="content" id="profile-content" tabindex="-1">
 
-  <p style="margin-bottom:40px;"><strong>유종경</strong>(劉鍾景, <a href="https://ko.wikipedia.org/wiki/1990년">1990년</a> <a href="https://ko.wikipedia.org/wiki/11월_20일">11월 20일</a>~)은 <a href="https://ko.wikipedia.org/wiki/대한민국">대한민국</a> <a href="https://ko.wikipedia.org/wiki/강사">강사</a>, <a href="https://ko.wikipedia.org/wiki/크리에이터">크리에이터</a>이자 <a href="https://ko.wikipedia.org/wiki/평론가">평론가</a>이다. <a href="https://ko.wikipedia.org/wiki/세계">세계</a> 최초로 민주 시민으로서 <a href="https://ko.wikipedia.org/wiki/2023년">2023년</a> <a href="https://ko.wikipedia.org/wiki/2월">2월</a> 23일 대한민국 <a href="https://ko.wikipedia.org/wiki/광화문_광장">광화문 광장</a>에서 <a href="https://ko.wikipedia.org/wiki/국어사전">국어사전</a> <a href="https://ko.wikipedia.org/wiki/필사">필사</a> 운동을 인류 진보를 위해 선포했고<sup class="tooltip"><button type="button" class="tooltip-trigger" aria-label="각주 2 보기" aria-controls="footnote-popup-2" aria-expanded="false">[2]</button><span class="tooltiptext" id="footnote-popup-2">세계 최초로 민주 시민으로서 2023년 2월 23일 대한민국 광화문 광장에서 국어사전 필사 운동을 인류 진보를 위해 선포했다.<br><br><a href="https://youtu.be/WBu4euWSEQ4?si=90voOwHgRsEBd-R1" target="_blank">영상 보기</a></span></sup> 우리가 의미를 부여한 수단보다 사람이 가치가 낮은 환경이 세계 사회 문제 근원이라고 주장했다. 본관은 <a href="https://ko.wikipedia.org/wiki/강릉_유씨">강릉 유씨(江陵 劉氏)</a>이며 <a href="https://ko.wikipedia.org/wiki/서울">서울</a> 출생이다.</p>
+  <p><strong>유종경</strong>(劉鍾景, <a href="https://ko.wikipedia.org/wiki/1990년">1990년</a> <a href="https://ko.wikipedia.org/wiki/11월_20일">11월 20일</a>~)은 <a href="https://ko.wikipedia.org/wiki/대한민국">대한민국</a> <a href="https://ko.wikipedia.org/wiki/강사">강사</a>, <a href="https://ko.wikipedia.org/wiki/크리에이터">크리에이터</a>이자 <a href="https://ko.wikipedia.org/wiki/평론가">평론가</a>이다. <a href="https://ko.wikipedia.org/wiki/세계">세계</a> 최초로 민주 시민으로서 <a href="https://ko.wikipedia.org/wiki/2023년">2023년</a> <a href="https://ko.wikipedia.org/wiki/2월">2월</a> 23일 대한민국 <a href="https://ko.wikipedia.org/wiki/광화문_광장">광화문 광장</a>에서 <a href="https://ko.wikipedia.org/wiki/국어사전">국어사전</a> <a href="https://ko.wikipedia.org/wiki/필사">필사</a> 운동을 인류 진보를 위해 선포했고<sup class="tooltip"><button type="button" class="tooltip-trigger" aria-label="각주 2 보기" aria-controls="footnote-popup-2" aria-expanded="false">[2]</button><span class="tooltiptext" id="footnote-popup-2">세계 최초로 민주 시민으로서 2023년 2월 23일 대한민국 광화문 광장에서 국어사전 필사 운동을 인류 진보를 위해 선포했다.<br><br><a href="https://youtu.be/WBu4euWSEQ4?si=90voOwHgRsEBd-R1" target="_blank">영상 보기</a></span></sup> 우리가 의미를 부여한 수단보다 사람이 가치가 낮은 환경이 세계 사회 문제 근원이라고 주장했다. 본관은 <a href="https://ko.wikipedia.org/wiki/강릉_유씨">강릉 유씨(江陵 劉氏)</a>이며 <a href="https://ko.wikipedia.org/wiki/서울">서울</a> 출생이다.</p>
 
   <div class="media-container">
     <iframe width="800" height="450" src="https://www.youtube.com/embed/WBu4euWSEQ4" loading="lazy" title="국어사전 필사운동 선포" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   </div>
 
-  <div class="big-box">
+  <div class="big-box" id="story">
     <h2>약력</h2>
     <ul>
       <li>2007년 학익고등학교 연극부 창립</li>
-      <li>2009년 10월 11일~2011년 10월 9일 인천등대교회 목장 교사<sup class="evidence-citation" id="ref-9"><a href="#proof-church-teacher" aria-label="목장 교사 임명장으로 이동">[9]</a></sup></li>
-      <li>2010년 1월 31일~2011년 10월 9일 인천등대교회 대행 목자<sup class="evidence-citation" id="ref-10"><a href="#proof-acting-shepherd" aria-label="대행 목자 임명장으로 이동">[10]</a></sup></li>
-      <li>2011년 3월 12일~2011년 10월 9일 인천등대교회 확신의 삶 강사<sup class="evidence-citation" id="ref-11"><a href="#proof-life-class" aria-label="확신의 삶 강사 임명장으로 이동">[11]</a></sup></li>
+      <li>2009년 10월 11일~2011년 10월 9일 인천등대교회 목장 <span class="yb-attached">교사<sup class="evidence-citation" id="ref-9"><a href="#proof-church-teacher" aria-label="목장 교사 임명장으로 이동">[9]</a></sup></span></li>
+      <li>2010년 1월 31일~2011년 10월 9일 인천등대교회 대행 <span class="yb-attached">목자<sup class="evidence-citation" id="ref-10"><a href="#proof-acting-shepherd" aria-label="대행 목자 임명장으로 이동">[10]</a></sup></span></li>
+      <li>2011년 3월 12일~2011년 10월 9일 인천등대교회 확신의 삶 <span class="yb-attached">강사<sup class="evidence-citation" id="ref-11"><a href="#proof-life-class" aria-label="확신의 삶 강사 임명장으로 이동">[11]</a></sup></span></li>
       <li>2012년 <a href="https://ko.wikipedia.org/wiki/해병대">해병대</a> <a href="https://ko.wikipedia.org/wiki/특수수색">특수수색</a> 교육 75차 수료</li>
       <li>2012년 <a href="https://ko.wikipedia.org/wiki/해병대">해병대</a> 공수 교육 189차 수료</li>
       <li>2018년 3월~2018년 7월 <a href="https://ko.wikipedia.org/wiki/맥도날드">맥도날드</a> <a href="https://ko.wikipedia.org/wiki/조합원">조합원</a></li>
@@ -346,7 +182,7 @@ ul{padding-left:24px}li{margin-bottom:10px}li::marker{color:var(--green)}
 
   <h2>공연</h2>
   <ul>
-    <li>2007. <a href="https://www.kyeongin.com/article/343028">김치국 씨 환장하다</a><sup class="evidence-citation" id="ref-13"><a href="#footnote-13" aria-label="김치국 씨 환장하다 공연 기사 각주로 이동">[13]</a></sup></li>
+    <li>2007. <a href="https://www.kyeongin.com/article/343028">김치국 씨 환장하다</a>&#8288;<sup class="evidence-citation" id="ref-13"><a href="#footnote-13" aria-label="김치국 씨 환장하다 공연 기사 각주로 이동">[13]</a></sup></li>
     <li>2011. <a href="https://ko.wikipedia.org/wiki/시련">시련</a> (The Crucible)</li>
     <li>2014. <a href="https://ko.wikipedia.org/wiki/햄릿">햄릿</a> (Hamlet)</li>
     <li>2014. <a href="https://ko.wikipedia.org/wiki/세일즈맨의_죽음">세일즈맨의 죽음</a> (Death of a Salesman)</li>
@@ -581,36 +417,24 @@ ul{padding-left:24px}li{margin-bottom:10px}li::marker{color:var(--green)}
 </section>
 
  <h2>가족 본관</h2>
-<ul>
-  <li>고조부: 
-    <a href="https://ko.wikipedia.org/wiki/%EA%B0%95%EB%A6%89_%EC%9C%A0%EC%94%A8">강릉 유씨(江陵 劉氏)</a>, 
+<ul class="yb-family">
+  <li><span class="yb-kin">고조부:</span> <span class="yb-clans"><a href="https://ko.wikipedia.org/wiki/%EA%B0%95%EB%A6%89_%EC%9C%A0%EC%94%A8">강릉 유씨(江陵 劉氏)</a>, 
     <a href="https://ko.wikipedia.org/wiki/%EC%B6%A9%EC%A3%BC_%EC%A7%80%EC%94%A8">충주 지씨(忠州 池氏)</a>, 
     <a href="https://ko.wikipedia.org/wiki/%EA%B9%80%ED%95%B4_%EA%B9%80%EC%94%A8">김해 김씨(金海 金氏)</a>, 
-    <a href="https://ko.wikipedia.org/wiki/%EC%A0%84%EC%A3%BC_%EC%9D%B4%EC%94%A8">전주 이씨(全州 李氏)</a>
-  </li>
-  <li>증조부: 
-    <a href="https://ko.wikipedia.org/wiki/%EA%B0%95%EB%A6%89_%EC%9C%A0%EC%94%A8">강릉 유씨(江陵 劉氏)</a>, 
-    <a href="https://ko.wikipedia.org/wiki/%EC%B6%A9%EC%A3%BC_%EC%A7%80%EC%94%A8">충주 지씨(忠州 池氏)</a>
-  </li>
-  <li>조부: 
-    <a href="https://ko.wikipedia.org/wiki/%EA%B0%95%EB%A6%89_%EC%9C%A0%EC%94%A8">강릉 유씨(江陵 劉氏)</a>
-  </li>
+    <a href="https://ko.wikipedia.org/wiki/%EC%A0%84%EC%A3%BC_%EC%9D%B4%EC%94%A8">전주 이씨(全州 李氏)</a></span></li>
+  <li><span class="yb-kin">증조부:</span> <span class="yb-clans"><a href="https://ko.wikipedia.org/wiki/%EA%B0%95%EB%A6%89_%EC%9C%A0%EC%94%A8">강릉 유씨(江陵 劉氏)</a>, 
+    <a href="https://ko.wikipedia.org/wiki/%EC%B6%A9%EC%A3%BC_%EC%A7%80%EC%94%A8">충주 지씨(忠州 池氏)</a></span></li>
+  <li><span class="yb-kin">조부:</span> <span class="yb-clans"><a href="https://ko.wikipedia.org/wiki/%EA%B0%95%EB%A6%89_%EC%9C%A0%EC%94%A8">강릉 유씨(江陵 劉氏)</a></span></li>
 </ul>
 
-<ul>
-  <li>외고조부: 
-    <a href="https://ko.wikipedia.org/wiki/%EB%82%A8%EC%96%91_%ED%99%8D%EC%94%A8">남양 홍씨(南陽 洪氏)</a>, 
+<ul class="yb-family">
+  <li><span class="yb-kin">외고조부:</span> <span class="yb-clans"><a href="https://ko.wikipedia.org/wiki/%EB%82%A8%EC%96%91_%ED%99%8D%EC%94%A8">남양 홍씨(南陽 洪氏)</a>, 
     <a href="https://ko.wikipedia.org/wiki/%EC%A0%84%EC%A3%BC_%EA%B9%80%EC%94%A8">전주 김씨(全州 金氏)</a>, 
     <a href="https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%B2%9C_%EC%84%9C%EC%94%A8">이천 서씨(利川 徐氏)</a>, 
-    <a href="https://ko.wikipedia.org/wiki/%EA%B0%95%EB%A6%89_%EA%B9%80%EC%94%A8">강릉 김씨(江陵 金氏)</a>
-  </li>
-  <li>외증조부: 
-    <a href="https://ko.wikipedia.org/wiki/%EB%82%A8%EC%96%91_%ED%99%8D%EC%94%A8">남양 홍씨(南陽 洪氏)</a>, 
-    <a href="https://ko.wikipedia.org/wiki/%EC%A0%84%EC%A3%BC_%EA%B9%80%EC%94%A8">전주 김씨(全州 金氏)</a>
-  </li>
-  <li>외조부: 
-    <a href="https://ko.wikipedia.org/wiki/%EB%82%A8%EC%96%91_%ED%99%8D%EC%94%A8">남양 홍씨(南陽 洪氏)</a>
-  </li>
+    <a href="https://ko.wikipedia.org/wiki/%EA%B0%95%EB%A6%89_%EA%B9%80%EC%94%A8">강릉 김씨(江陵 金氏)</a></span></li>
+  <li><span class="yb-kin">외증조부:</span> <span class="yb-clans"><a href="https://ko.wikipedia.org/wiki/%EB%82%A8%EC%96%91_%ED%99%8D%EC%94%A8">남양 홍씨(南陽 洪氏)</a>, 
+    <a href="https://ko.wikipedia.org/wiki/%EC%A0%84%EC%A3%BC_%EA%B9%80%EC%94%A8">전주 김씨(全州 金氏)</a></span></li>
+  <li><span class="yb-kin">외조부:</span> <span class="yb-clans"><a href="https://ko.wikipedia.org/wiki/%EB%82%A8%EC%96%91_%ED%99%8D%EC%94%A8">남양 홍씨(南陽 洪氏)</a></span></li>
 </ul>
 
 <h2>각주</h2>
@@ -630,7 +454,7 @@ ul{padding-left:24px}li{margin-bottom:10px}li::marker{color:var(--green)}
   <p id="footnote-13"><a href="#ref-13" aria-label="김치국 씨 환장하다 공연으로 돌아가기">[13]</a> 2007년 학익고 공연 관련 기사: <a href="https://www.kyeongin.com/article/343028">「인천 청소년 연극제 25일 개막」</a> (경인일보, 2007년 8월 21일).</p>
 </div>
 
-  <h2>외부 링크</h2>
+  <h2 id="links">외부 링크</h2>
   <ul class="external-links">
     <li><a href="https://x.com/Yujongkyeong/">유종경 트위터</a></li>
     <li><a href="https://www.instagram.com/yujongkyeong/">유종경 인스타그램</a></li>
@@ -670,125 +494,83 @@ ul{padding-left:24px}li{margin-bottom:10px}li::marker{color:var(--green)}
     <a href="https://ko.wikipedia.org/wiki/분류:대한민국의_자유주의">대한민국의 자유주의</a>
   </div>
 
-<div style="margin: 60px 0 40px; text-align: center; padding: 25px; background: #f8f9fa; border-radius: 16px; border: 1px solid #e1e4e8;">
-  <p style="margin:0 0 18px; font-size:1.2em; color:#333; font-weight:600;">태그</p>
-  <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;">
-    <a href="https://yujongkyeong.github.io" style="background:#0969da; color:white; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:600; box-shadow:0 4px 10px rgba(9,105,218,0.3);">#유종경</a>
-    <a href="https://yujongkyeong.github.io" style="background:#0969da; color:white; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:600; box-shadow:0 4px 10px rgba(9,105,218,0.3);">#국어사전필사운동</a>
-    <a href="https://yujongkyeong.github.io" style="background:#0969da; color:white; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:600; box-shadow:0 4px 10px rgba(9,105,218,0.3);">#광화문</a>
-    <a href="https://yujongkyeong.github.io" style="background:#0969da; color:white; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:600; box-shadow:0 4px 10px rgba(9,105,218,0.3);">#진보</a>
-    <a href="https://yujongkyeong.github.io" style="background:#0969da; color:white; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:600; box-shadow:0 4px 10px rgba(9,105,218,0.3);">#강릉유씨</a>
-    <a href="https://yujongkyeong.github.io" style="background:#0969da; color:white; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:600; box-shadow:0 4px 10px rgba(9,105,218,0.3);">#해병대</a>
-    <a href="https://yujongkyeong.github.io" style="background:#0969da; color:white; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:600; box-shadow:0 4px 10px rgba(9,105,218,0.3);">#국어사전</a>
-    <a href="https://yujongkyeong.github.io" style="background:#0969da; color:white; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:600; box-shadow:0 4px 10px rgba(9,105,218,0.3);">#민주시민</a>
-    <a href="https://yujongkyeong.github.io" style="background:#0969da; color:white; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:600; box-shadow:0 4px 10px rgba(9,105,218,0.3);">#인류</a>
-    <a href="https://yujongkyeong.github.io" style="background:#0969da; color:white; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:600; box-shadow:0 4px 10px rgba(9,105,218,0.3);">#2023년</a>
-    <a href="https://yujongkyeong.github.io" style="background:#0969da; color:white; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:600; box-shadow:0 4px 10px rgba(9,105,218,0.3);">#대한민국</a>
-    <a href="https://yujongkyeong.github.io" style="background:#0969da; color:white; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:600; box-shadow:0 4px 10px rgba(9,105,218,0.3);">#서울</a>
-    <a href="https://yujongkyeong.github.io" style="background:#0969da; color:white; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:600; box-shadow:0 4px 10px rgba(9,105,218,0.3);">#배움터지기</a>
-    <a href="https://yujongkyeong.github.io" style="background:#0969da; color:white; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:600; box-shadow:0 4px 10px rgba(9,105,218,0.3);">#강사</a>
-    <a href="https://yujongkyeong.github.io" style="background:#0969da; color:white; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:600; box-shadow:0 4px 10px rgba(9,105,218,0.3);">#크리에이터</a>
-    <a href="https://yujongkyeong.github.io" style="background:#0969da; color:white; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:600; box-shadow:0 4px 10px rgba(9,105,218,0.3);">#평론가</a> 
+<div class="yb-tags">
+  <p>태그</p>
+  <div>
+    <a href="https://yujongkyeong.github.io">#유종경</a>
+    <a href="https://yujongkyeong.github.io">#국어사전필사운동</a>
+    <a href="https://yujongkyeong.github.io">#광화문</a>
+    <a href="https://yujongkyeong.github.io">#진보</a>
+    <a href="https://yujongkyeong.github.io">#강릉유씨</a>
+    <a href="https://yujongkyeong.github.io">#해병대</a>
+    <a href="https://yujongkyeong.github.io">#국어사전</a>
+    <a href="https://yujongkyeong.github.io">#민주시민</a>
+    <a href="https://yujongkyeong.github.io">#인류</a>
+    <a href="https://yujongkyeong.github.io">#2023년</a>
+    <a href="https://yujongkyeong.github.io">#대한민국</a>
+    <a href="https://yujongkyeong.github.io">#서울</a>
+    <a href="https://yujongkyeong.github.io">#배움터지기</a>
+    <a href="https://yujongkyeong.github.io">#강사</a>
+    <a href="https://yujongkyeong.github.io">#크리에이터</a>
+    <a href="https://yujongkyeong.github.io">#평론가</a> 
   </div>
 </div>  
 
 </div>
-
+<nav class="yb-end" aria-label="프로필 위로"><a href="#intro">맨 위로</a></nav>
 <script>
-  function getSeoulDateParts(date) {
-    const parts = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'Asia/Seoul',
-      year: 'numeric',
-      month: 'numeric',
-      day: 'numeric'
-    }).formatToParts(date);
-    const value = type => Number(parts.find(part => part.type === type).value);
-    return { year: value('year'), month: value('month'), day: value('day') };
-  }
+(function () {
+  'use strict';
+  const executingScript = document.currentScript;
+  const root = executingScript && executingScript.closest('#yjk-profile-20261125');
+  if (!root) return;
 
-  function calculateAgeInSeoul(date = new Date()) {
-    const { year, month, day } = getSeoulDateParts(date);
-    const birthdayHasPassed = month > 11 || (month === 11 && day >= 20);
-    return year - 1990 - (birthdayHasPassed ? 0 : 1);
-  }
-
-  document.addEventListener('DOMContentLoaded', function() {
-    const age = document.getElementById('age');
+  function initializeProfile() {
+    if (!root.isConnected || root.dataset.yjkInitialized === 'true') return;
+    root.dataset.yjkInitialized = 'true';
+    const ownerDocument = root.ownerDocument;
+    const listeners = new AbortController();
+    const birthRow = Array.from(root.querySelectorAll('.infobox tr')).find(
+      row => row.querySelector('th')?.textContent.trim() === '출생'
+    );
+    const birthCell = birthRow?.querySelector('td');
+    const ageText = ownerDocument.createTextNode('');
+    if (birthCell) birthCell.append(ageText);
     let ageUpdateTimeout;
+
+    function getSeoulDateParts(date) {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: 'numeric', day: 'numeric'
+      }).formatToParts(date);
+      const value = type => Number(parts.find(part => part.type === type).value);
+      return { year: value('year'), month: value('month'), day: value('day') };
+    }
+    function calculateAgeInSeoul(date) {
+      const { year, month, day } = getSeoulDateParts(date);
+      const birthdayHasPassed = month > 11 || (month === 11 && day >= 20);
+      return year - 1990 - (birthdayHasPassed ? 0 : 1);
+    }
     function updateAge() {
-      const now = new Date();
-      if (age) age.textContent = String(calculateAgeInSeoul(now));
-      const { year, month, day } = getSeoulDateParts(now);
-      // Korea Standard Time is UTC+09:00; update just after the next local midnight.
-      const nextMidnight = Date.UTC(year, month - 1, day + 1) - 9 * 60 * 60 * 1000;
       clearTimeout(ageUpdateTimeout);
+      if (!root.isConnected) { listeners.abort(); return; }
+      const now = new Date();
+      ageText.textContent = ' (' + calculateAgeInSeoul(now) + '세)';
+      const { year, month, day } = getSeoulDateParts(now);
+      const nextMidnight = Date.UTC(year, month - 1, day + 1) - 9 * 60 * 60 * 1000;
       ageUpdateTimeout = window.setTimeout(updateAge, nextMidnight - now.getTime() + 100);
     }
     updateAge();
-    document.addEventListener('visibilitychange', updateAge);
+    ownerDocument.addEventListener('visibilitychange', updateAge, { signal: listeners.signal });
 
-    const closeTooltips = [];
-    document.querySelectorAll('.tooltip').forEach(function(tooltip) {
-      const trigger = tooltip.querySelector('.tooltip-trigger');
-      const popup = tooltip.querySelector('.tooltiptext');
-      let hideTimeout;
-
-      function close() {
-        clearTimeout(hideTimeout);
-        popup.style.visibility = 'hidden';
-        popup.style.opacity = '0';
-        trigger.setAttribute('aria-expanded', 'false');
-      }
-
-      function show() {
-        closeTooltips.forEach(closeOther => closeOther());
-        clearTimeout(hideTimeout);
-        popup.style.visibility = 'visible';
-        popup.style.opacity = '1';
-        trigger.setAttribute('aria-expanded', 'true');
-      }
-
-      function hideAfterPointerLeaves() {
-        clearTimeout(hideTimeout);
-        hideTimeout = setTimeout(function() {
-          if (!tooltip.contains(document.activeElement)) close();
-        }, 400);
-      }
-
-      closeTooltips.push(close);
-      tooltip.addEventListener('mouseenter', show);
-      tooltip.addEventListener('mouseleave', hideAfterPointerLeaves);
-      popup.addEventListener('mouseenter', show);
-      popup.addEventListener('mouseleave', hideAfterPointerLeaves);
-      trigger.addEventListener('focus', show);
-      trigger.addEventListener('click', function(event) {
-        event.stopPropagation();
-        show();
-      });
-      popup.addEventListener('click', function(event) {
-        event.stopPropagation();
-      });
-      tooltip.addEventListener('focusout', function(event) {
-        if (!tooltip.contains(event.relatedTarget)) close();
-      });
-      tooltip.addEventListener('keydown', function(event) {
-        if (event.key === 'Escape') {
-          event.preventDefault();
-          event.stopPropagation();
-          trigger.focus();
-          close();
-        }
-      });
-    });
-
-    document.addEventListener('click', function() {
-      closeTooltips.forEach(close => close());
-    });
-  });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeProfile, { once: true });
+  } else {
+    initializeProfile();
+  }
+}());
 </script>
-
+<script src="/field/profile.js" defer></script>
+</main>
 </body>
 </html>
-
-
-
