@@ -9,6 +9,23 @@
     const one=(s,e=root)=>e.querySelector(s), all=(s,e=root)=>[...e.querySelectorAll(s)];
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
     const byId=id=>document.getElementById(id);
+    // Keep a date range on one line when it fits. On small screens, allow
+    // the second complete date to move down without splitting a month and day.
+    const datePrefix=/^(\s*)(\d{4}년(?: \d{1,2}월(?: \d{1,2}일)?)?)(?:~(\d{4}년(?: \d{1,2}월(?: \d{1,2}일)?)?))?(?=\s|$)/;
+    const yearPrefix=/^(\s*)(\d{4}(?:~\d{4})?[.~])(?=\s|$)/;
+    all('.big-box li,.content>ul:not(.external-links,.yb-family)>li').forEach(item=>{
+      const first=item.firstChild;
+      if(first?.nodeType!==Node.TEXT_NODE)return;
+      const text=first.data, match=datePrefix.exec(text)||yearPrefix.exec(text);
+      if(!match)return;
+      const [whole,leading,start,end]=match, period=document.createElement('span');
+      period.className='yb-dates';
+      for(const part of (end?[start+'~',end]:[start])){
+        const date=document.createElement('span');
+        date.textContent=part;period.append(date);
+      }
+      first.replaceWith(leading,period,text.slice(whole.length));
+    });
     // Some Tistory layouts discard IDs on spans and table rows during save.
     const targetNames=['학력','약력','증빙 자료','외부 링크'];
     const nav=all('.yb-nav a');
@@ -21,11 +38,22 @@
     // The width of 14 Hangul glyphs varies across Korean system fonts. Keep
     // the default reading size wherever it fits. Use the full row when a
     // larger user font would otherwise require shrinking the name too far.
+    const parts=['인하대학교','사범대학','부속중학교'];
+    const fullName=parts.join('');
+    function breakSchoolName(el,suffix=''){
+      el.replaceChildren(parts[0],document.createElement('wbr'),parts[1],document.createElement('wbr'),parts[2]+suffix);
+    }
+    all('.categories a').forEach(link=>{
+      if(link.children.length || link.textContent!==fullName+' 동문')return;
+      const words=document.createElement('span');
+      breakSchoolName(words,' 동문');
+      link.replaceChildren(words);
+    });
     const school=one('.yb-study .school-name-nowrap');
     if(school && school.parentElement.matches('.yb-degree')){
       const cell=school.parentElement, row=cell.closest('li');
       const name=school.textContent;
-      const breakAtWords=!school.children.length && name==='인하대학교사범대학부속중학교';
+      const breakAtWords=!school.children.length && name===fullName;
       const fluid=window.CSS?.supports('container-type:inline-size') && CSS.supports('selector(:has(*))');
       let allocated=-1;
       const measureSchool=()=>{
@@ -34,7 +62,10 @@
         if(breakAtWords && school.children.length)school.textContent=name;
         row.classList.remove('yb-whole-line','yb-break-allowed');
         school.style.removeProperty('font-size');
-        if(allocated<257)return;
+        if(allocated<257){
+          if(breakAtWords)breakSchoolName(school);
+          return;
+        }
         const baseSize=parseFloat(getComputedStyle(cell).fontSize);
         // A very large text setting can already have reflowed the name. Measure
         // the glyphs on all lines, not the width of the box containing them.
@@ -51,7 +82,7 @@
         if(!fluid&&ratio>=.8)school.style.fontSize=ratio+'em';
         if(ratio<.8) {
           row.classList.add('yb-break-allowed');
-          if(breakAtWords)school.replaceChildren('인하대학교',document.createElement('wbr'),'사범대학',document.createElement('wbr'),'부속중학교');
+          if(breakAtWords)breakSchoolName(school);
         }
       };
       measureSchool();

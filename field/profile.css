@@ -53,7 +53,16 @@ body.yjk-home #yjk-profile-20261125{width:min(1160px,calc(100% - 80px));padding:
 #yjk-profile-20261125 .infobox tr.yb-wide {grid-column:1/-1;padding:25px 0}
 #yjk-profile-20261125 .infobox .yb-qual {border-bottom:0}
 #yjk-profile-20261125 .infobox .yb-year {color:#275c66;font-size:.93em;font-weight:600;line-height:1.935;letter-spacing:-.035em;white-space:nowrap}
-#yjk-profile-20261125 .infobox .yb-degree {min-width:0;word-break:keep-all}
+#yjk-profile-20261125 .infobox .yb-degree {min-width:0;word-break:keep-all;text-wrap:balance}
+#yjk-profile-20261125 .infobox tr:not(.yb-wide) td,
+#yjk-profile-20261125 .infobox .yb-qual li,
+#yjk-profile-20261125 .big-box li,
+#yjk-profile-20261125 .content>ul:not(.external-links,.yb-family)>li,
+#yjk-profile-20261125 .swipe-hint,
+#yjk-profile-20261125 .evidence-card-body p {text-wrap:balance}
+#yjk-profile-20261125 .yb-dates,
+#yjk-profile-20261125 .yb-dates>span {display:inline-block;max-width:100%;vertical-align:top}
+#yjk-profile-20261125 .yb-dates {color:#275c66;letter-spacing:-.03em}
 #yjk-profile-20261125 .infobox .school-name-nowrap{display:inline-block;flex:none;white-space:nowrap;letter-spacing:-.037em}
 #yjk-profile-20261125 ul {list-style:none!important}
 #yjk-profile-20261125 ul>li {display:block;position:relative;list-style:none!important;padding:0 0 0 19px;margin:0;text-align:left;text-indent:0;line-height:1.8}
@@ -66,7 +75,7 @@ body.yjk-home #yjk-profile-20261125{width:min(1160px,calc(100% - 80px));padding:
 #yjk-profile-20261125 .infobox .yb-study li+li {margin-top:9px}
 #yjk-profile-20261125 .yb-study .yb-year+br {display:none}
 #yjk-profile-20261125 .content {min-width:0;max-width:100%;padding:0;margin:0}
-#yjk-profile-20261125 .content>p:first-child {font-size:1.25rem;line-height:1.9;margin:0 0 28px;padding:24px var(--gutter);background:#edf7f3;border-radius:0 16px 16px 0;border-left:4px solid #13765b}
+#yjk-profile-20261125 .content>p:first-child {font-size:1.25rem;line-height:1.9;text-wrap:pretty;margin:0 0 28px;padding:24px var(--gutter);background:#edf7f3;border-radius:0 16px 16px 0;border-left:4px solid #13765b}
 #yjk-profile-20261125 .content>p:first-child a {text-decoration:underline;text-decoration-color:#78b1a5}
 #yjk-profile-20261125 .media-container {width:min(100%,920px);background:#f0f6f6;border:1px solid #c9dad7;padding:8px;margin:32px auto 54px;border-radius:17px}
 #yjk-profile-20261125 .media-container iframe {display:block;width:100%;height:auto;max-width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
@@ -183,7 +192,7 @@ body.yjk-home #yjk-profile-20261125{width:min(1160px,calc(100% - 80px));padding:
 #yjk-profile-20261125 .categories>strong {color:var(--leaf);flex-basis:100%;font-size:1.125rem;margin:0 0 4px}
 #yjk-profile-20261125 .categories :is(a,.category-label) {
   display:inline-flex;align-items:center;flex:0 0 auto;min-height:40px;max-width:100%;margin:0;
-  word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.025em;color:var(--muted)
+  word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;letter-spacing:-.025em;color:var(--muted)
 }
 #yjk-profile-20261125 .categories a:hover {color:var(--water)}
 #yjk-profile-20261125 .categories .category-label {color:#465a63}
@@ -249,6 +258,7 @@ body.yjk-home #yjk-profile-20261125{width:min(1160px,calc(100% - 80px));padding:
   #yjk-profile-20261125 .external-links a {font-size:1rem;padding:12px 10px;letter-spacing:-.04em}
 }
 @container book (max-width:375px) {
+  #yjk-profile-20261125 .yb-dates:has(>span+span){letter-spacing:-.05em}
   #yjk-profile-20261125 .yb-nav a {padding-inline:5px;letter-spacing:-.05em}
   #yjk-profile-20261125 .external-links{grid-template-columns:minmax(0,1fr)}
   #yjk-profile-20261125 .external-links a {font-size:1.125rem;padding-inline:15px}
