@@ -103,7 +103,7 @@ body.yjk-home #yjk-profile-20261125{width:min(1160px,calc(100% - 80px));padding:
 #yjk-profile-20261125 .yb-study .yb-year+br {display:none}
 #yjk-profile-20261125 .content {min-width:0;max-width:100%;padding:0;margin:0}
 #yjk-profile-20261125 .content>p:first-child {font-size:1.25rem;line-height:1.9;text-wrap:pretty;margin:0 0 28px;padding:24px var(--gutter);background:#edf7f3;border-radius:0 16px 16px 0;border-left:4px solid #13765b}
-#yjk-profile-20261125 .content .yb-viewpoint{display:block;margin-block:.85em;word-break:keep-all;overflow-wrap:anywhere}
+#yjk-profile-20261125 .content .yb-origin{display:block;margin-block-start:.85em}
 #yjk-profile-20261125 .content>p:first-child a {text-decoration:underline;text-decoration-color:#78b1a5}
 #yjk-profile-20261125 .media-container {width:min(100%,920px);background:#f0f6f6;border:1px solid #c9dad7;padding:8px;margin:32px auto 54px;border-radius:17px}
 #yjk-profile-20261125 .media-container iframe {display:block;width:100%;height:auto;max-width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
